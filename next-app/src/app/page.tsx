@@ -17,12 +17,12 @@ export default function Home() {
 			setStatus("Please choose a file.");
 			return;
 		}
-		// Enforce CSV on client
-		const isCsv =
-			selectedFile.name.toLowerCase().endsWith(".csv") ||
-			selectedFile.type === "text/csv";
-		if (!isCsv) {
-			setStatus("Only CSV files are allowed.");
+		// Enforce PDF on client
+		const isPdf =
+			selectedFile.name.toLowerCase().endsWith(".pdf") ||
+			selectedFile.type === "application/pdf";
+		if (!isPdf) {
+			setStatus("Only PDF files are allowed.");
 			return;
 		}
 
@@ -80,7 +80,7 @@ export default function Home() {
 		<div className="container">
 			<div className="card">
 				<h1 className="title">Upload a file</h1>
-                <p className="muted">Choose a CSV and upload.</p>
+				<p className="muted">Choose a PDF and upload.</p>
 				<form onSubmit={handleSubmit}>
 					<div
 						className={`dropzone${dragOver ? " dragover" : ""}`}
@@ -99,8 +99,8 @@ export default function Home() {
 					>
 						<input
 							type="file"
-						accept=".csv,text/csv"
-						onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
+							accept=".pdf,application/pdf"
+							onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
 							style={{ display: "none" }}
 							id="file-input"
 						/>
