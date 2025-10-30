@@ -65,6 +65,10 @@ export default function Home() {
 			try {
 				const res = await fetch(`/api/callback/status?requestId=${encodeURIComponent(id)}`, { cache: "no-store" });
 				const data = await res.json();
+				if (data?.error) {
+					setStatus(`Error: ${data.error}`);
+					return;
+				}
 				if (data.ready && data.downloadPath) {
 					setResponseDownloadUrl(data.downloadPath);
 					setStatus("CSV ready to download.");

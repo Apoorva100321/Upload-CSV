@@ -1,5 +1,6 @@
 type CallbackRecord = {
-	csvText: string;
+	csvText?: string;
+	errorMessage?: string;
 	createdAt: number;
 };
 
@@ -9,13 +10,23 @@ export function saveCsvForRequest(requestId: string, csvText: string): void {
 	store.set(requestId, { csvText, createdAt: Date.now() });
 }
 
+export function saveErrorForRequest(requestId: string, errorMessage: string): void {
+	store.set(requestId, { errorMessage, createdAt: Date.now() });
+}
+
 export function getCsvForRequest(requestId: string): string | null {
 	const entry = store.get(requestId);
-	return entry ? entry.csvText : null;
+	return entry?.csvText ?? null;
+}
+
+export function getErrorForRequest(requestId: string): string | null {
+	const entry = store.get(requestId);
+	return entry?.errorMessage ?? null;
 }
 
 export function hasCsvForRequest(requestId: string): boolean {
-	return store.has(requestId);
+	const entry = store.get(requestId);
+	return !!entry?.csvText;
 }
 
 // Optional: cleanup old entries (> 10 minutes)
